@@ -1,12 +1,10 @@
 services:
   - type: web
     name: khot-classes-backend
-    runtime: java
+    runtime: docker
     region: singapore
     plan: free
-    rootDir: khot-classes-backend
-    buildCommand: chmod +x mvnw && ./mvnw clean package -DskipTests
-    startCommand: java -jar target/backend-0.0.1-SNAPSHOT.jar
+    dockerfilePath: Dockerfile
     envVars:
       - key: PORT
         value: 10000
