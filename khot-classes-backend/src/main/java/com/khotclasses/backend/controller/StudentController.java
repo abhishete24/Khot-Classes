@@ -39,13 +39,15 @@ public class StudentController {
 
         // Auto-initialize profile with assigned Student ID if not present
         if (profile == null) {
-            String std = "10th Standard";
+            String std = "8th Standard";
             String mob = "";
             String pName = "";
             String pContact = "";
             if (!enrollments.isEmpty()) {
                 var firstEnrollment = enrollments.get(0);
-                if (firstEnrollment.getStandard() != null) std = firstEnrollment.getStandard();
+                if (firstEnrollment.getStandard() != null && !firstEnrollment.getStandard().isBlank()) {
+                    std = firstEnrollment.getStandard();
+                }
                 if (firstEnrollment.getMobileNumber() != null) mob = firstEnrollment.getMobileNumber();
                 if (firstEnrollment.getParentName() != null) pName = firstEnrollment.getParentName();
                 if (firstEnrollment.getParentContact() != null) pContact = firstEnrollment.getParentContact();
@@ -64,6 +66,23 @@ public class StudentController {
         }
 
         var fees = feeRepository.findByStudentOrderByDueDateDesc(student);
+        if (fees.isEmpty()) {
+            String std = (profile != null && profile.getStandard() != null) ? profile.getStandard() : "8th Standard";
+            double calculated = EnrollmentController.calculateFee(std, "Both");
+            var initialFee = Fee.builder()
+                    .student(student)
+                    .feeMonth(std + " Tuition (Full)")
+                    .totalAmount(calculated)
+                    .paidAmount(0.0)
+                    .pendingAmount(calculated)
+                    .status("UNPAID")
+                    .dueDate(java.time.LocalDate.now().plusDays(30))
+                    .build();
+            try {
+                initialFee = feeRepository.save(initialFee);
+                fees = List.of(initialFee);
+            } catch (Exception ignored) {}
+        }
         var payments = paymentRepository.findByStudentOrderByPaymentDateDesc(student);
         var marks = markRepository.findByStudentOrderByExamDateDesc(student);
         

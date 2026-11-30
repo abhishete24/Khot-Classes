@@ -3,8 +3,12 @@ package com.khotclasses.backend.controller;
 import com.khotclasses.backend.dto.AuthRequest;
 import com.khotclasses.backend.dto.AuthResponse;
 import com.khotclasses.backend.dto.RegisterRequest;
+import com.khotclasses.backend.model.Fee;
 import com.khotclasses.backend.model.Role;
+import com.khotclasses.backend.model.StudentProfile;
 import com.khotclasses.backend.model.User;
+import com.khotclasses.backend.repository.FeeRepository;
+import com.khotclasses.backend.repository.StudentProfileRepository;
 import com.khotclasses.backend.repository.UserRepository;
 import com.khotclasses.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +31,8 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final StudentProfileRepository studentProfileRepository;
+    private final FeeRepository feeRepository;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
@@ -51,6 +57,37 @@ public class AuthController {
                 .role(role)
                 .build();
         user = repository.save(user);
+
+        // If registered as STUDENT, initialize their student profile with the chosen standard
+        if (role == Role.STUDENT) {
+            String selectedStandard = (request.getStandard() != null && !request.getStandard().isBlank()) 
+                    ? request.getStandard().trim() 
+                    : "8th Standard";
+
+            String studentId = "KC-" + java.time.LocalDateTime.now().getYear() + "-" + String.format("%03d", user.getId());
+            var profile = StudentProfile.builder()
+                    .user(user)
+                    .studentId(studentId)
+                    .standard(selectedStandard)
+                    .division("Batch A")
+                    .mobileNumber("")
+                    .parentName("")
+                    .parentContact("")
+                    .build();
+            studentProfileRepository.save(profile);
+
+            double feeAmount = EnrollmentController.calculateFee(selectedStandard, "Both");
+            var fee = Fee.builder()
+                    .student(user)
+                    .feeMonth(selectedStandard + " Tuition (Full)")
+                    .totalAmount(feeAmount)
+                    .paidAmount(0.0)
+                    .pendingAmount(feeAmount)
+                    .status("UNPAID")
+                    .dueDate(java.time.LocalDate.now().plusDays(30))
+                    .build();
+            feeRepository.save(fee);
+        }
 
         var jwtToken = jwtService.generateToken(user);
         return ResponseEntity.ok(AuthResponse.builder()
