@@ -18,8 +18,8 @@ const Courses = () => {
       std: "9th Standard", 
       tag: "Preparatory Bridge",
       desc: "Advanced problem solving and high-weightage topics directly designed to pave the way for 10th Board success.", 
-      price: "₹15,000",
-      singlePrice: "₹7,500",
+      price: "₹14,000",
+      singlePrice: "₹7,000",
       period: "per academic year",
       badge: "bg-pastel-peach text-secondary-dark",
       features: ["In-depth theorem proofs & geometry", "Physics & Chemistry numericals", "Term exam revision workshops", "Performance tracking portal"]
@@ -28,8 +28,8 @@ const Courses = () => {
       std: "10th Standard", 
       tag: "Board Mastery",
       desc: "Intensive Board exam preparation with past-paper drill, time management techniques, and complete question bank mastery.", 
-      price: "₹16,000",
-      singlePrice: "₹8,000",
+      price: "₹14,000",
+      singlePrice: "₹7,000",
       period: "per academic year",
       badge: "bg-pastel-butter text-amber-900",
       features: ["Complete Board curriculum", "10+ Full-length Mock Prelims", "Individual paper correction", "Personalized exam strategy"]
