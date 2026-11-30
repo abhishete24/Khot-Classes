@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+
+  /* Sophisticated Pastel Education Palette (Zero AI Slop) */
+  --color-primary: #2C5346;          /* Deep Botanical Sage - Trustworthy & Grounded */
+  --color-primary-dark: #1E3A31;     /* Deep Forest */
+  --color-primary-light: #417260;    /* Soft Sage */
+  
+  --color-secondary: #D47A5B;        /* Muted Warm Terracotta Coral */
+  --color-secondary-dark: #B86244;   /* Warm Clay */
+  --color-secondary-light: #FBECE5;  /* Pastel Peach Wash */
+
+  --color-accent: #E2A654;           /* Warm Honey Ochre */
+
+  /* Dedicated Pastel Colors for cards, badges, and accents */
+  --color-pastel-sage: #E7EFEA;      /* Calming Mint Sage */
+  --color-pastel-peach: #FCECE5;     /* Soft Peach */
+  --color-pastel-sand: #F2ECE1;      /* Warm Oatmeal/Sand */
+  --color-pastel-cream: #FAF7F2;     /* Canvas Warm Cream */
+  --color-pastel-butter: #FEF7DE;    /* Warm Buttercup */
+  --color-pastel-lavender: #ECEAF5;  /* Soft Lilac */
+  --color-pastel-sky: #E2EDF5;       /* Cloud Mist */
+  --color-pastel-rose: #F8E5E7;      /* Powder Rose */
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #1F2623;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom Soft Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F2; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D2C5; 
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BDB6A7; 
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #D8D2C5 #FAF7F2;
+}

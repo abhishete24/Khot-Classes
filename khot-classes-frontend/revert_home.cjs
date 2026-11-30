@@ -1,0 +1,11 @@
+const fs = require('fs');
+let c = fs.readFileSync('src/pages/Home.jsx', 'utf8');
+c = c.replace(/bg-black text-white/g, 'bg-primary text-white');
+c = c.replace(/hover:bg-gray-500/g, 'hover:bg-sky-500');
+c = c.replace(/bg-gray-700/g, 'bg-sky-500');
+c = c.replace(/"bg-black"/g, '"bg-primary"');
+c = c.replace(/bg-gray-900/g, 'bg-purple-600');
+c = c.replace(/text-gray-600 mr-3 flex-shrink-0/g, 'text-green-500 mr-3 flex-shrink-0');
+c = c.replace(/hover:text-black/g, 'hover:text-blue-800');
+c = c.replace(/bg-gray-100 rounded-full/g, 'bg-blue-50 rounded-full');
+fs.writeFileSync('src/pages/Home.jsx', c);

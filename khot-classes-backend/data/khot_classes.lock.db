@@ -1,0 +1,6 @@
+#FileLock
+#Sat Nov 28 17:59:35 IST 2026
+hostName=DeadPool
+id=1a22221da1a198b52c98cd50d4816aa4998ac20bd47
+method=file
+server=192.168.42.166\:61767

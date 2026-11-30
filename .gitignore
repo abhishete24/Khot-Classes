@@ -1,0 +1,20 @@
+# Node / Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+**/.env.local
+**/.env.*.local
+
+# Java / Maven / Backend
+**/target/
+**/*.class
+**/.mvn/wrapper/maven-wrapper.jar
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+**/.idea/
+**/.vscode/
+*.log
+*.zip
+*.tar.gz
