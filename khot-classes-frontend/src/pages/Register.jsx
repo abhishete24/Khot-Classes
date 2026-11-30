@@ -14,20 +14,46 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
+    if (!formData.name.trim()) {
+      setError('Please enter your full name.');
+      return;
+    }
+    if (!formData.email.trim()) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (formData.password.length < 6) {
+      setError('Password must be at least 6 characters long.');
+      return;
+    }
+
     setLoading(true);
     try {
       const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, role: 'STUDENT' }),
+        body: JSON.stringify({ 
+          name: formData.name.trim(),
+          email: formData.email.trim().toLowerCase(),
+          password: formData.password,
+          role: 'STUDENT' 
+        }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || 'Registration failed');
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || 'Registration failed. Please try again.');
+      }
       
-      // Auto-login or redirect
-      navigate('/login', { state: { message: 'Registration successful! Please login.' } });
+      // Navigate to login with success notice
+      navigate('/login', { state: { message: '✅ Registration successful! Please log in with your email and password.' } });
     } catch (err) {
-      setError(err.message);
+      if (err.name === 'TypeError' || err.message?.includes('Failed to fetch')) {
+        setError('Cannot reach backend server. If using cloud deployment (Render free tier), the server may be waking up—please wait ~30 seconds and try again, or make sure VITE_API_URL is configured on Vercel.');
+      } else {
+        setError(err.message || 'Registration error occurred.');
+      }
     } finally {
       setLoading(false);
     }

@@ -3,6 +3,7 @@ package com.khotclasses.backend.controller;
 import com.khotclasses.backend.dto.AuthRequest;
 import com.khotclasses.backend.dto.AuthResponse;
 import com.khotclasses.backend.dto.RegisterRequest;
+import com.khotclasses.backend.model.Role;
 import com.khotclasses.backend.model.User;
 import com.khotclasses.backend.repository.UserRepository;
 import com.khotclasses.backend.security.JwtService;
@@ -29,17 +30,27 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
-        if (repository.findByEmail(request.getEmail().trim().toLowerCase()).isPresent()) {
-            return ResponseEntity.badRequest().body(Map.of("message", "Email already registered"));
+        if (request == null || request.getEmail() == null || request.getEmail().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Email address is required"));
+        }
+        if (request.getPassword() == null || request.getPassword().length() < 6) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Password must be at least 6 characters long"));
         }
 
+        String cleanEmail = request.getEmail().trim().toLowerCase();
+        if (repository.findByEmail(cleanEmail).isPresent()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "An account with this email already exists. Please log in instead."));
+        }
+
+        Role role = request.getRole() != null ? request.getRole() : Role.STUDENT;
+
         var user = User.builder()
-                .name(request.getName())
-                .email(request.getEmail().trim().toLowerCase())
+                .name(request.getName() != null && !request.getName().isBlank() ? request.getName().trim() : "Student")
+                .email(cleanEmail)
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(request.getRole())
+                .role(role)
                 .build();
-        repository.save(user);
+        user = repository.save(user);
 
         var jwtToken = jwtService.generateToken(user);
         return ResponseEntity.ok(AuthResponse.builder()

@@ -50,7 +50,11 @@ const StudentLogin = () => {
       login(data, data.token);
       navigate('/dashboard');
     } catch (err) {
-      setError(err.message);
+      if (err.name === 'TypeError' || err.message?.includes('Failed to fetch')) {
+        setError('Cannot reach backend server. If using cloud deployment (Render free tier), the server may be waking up—please wait ~30 seconds and try again, or check your VITE_API_URL settings on Vercel.');
+      } else {
+        setError(err.message || 'Login failed. Please check your credentials.');
+      }
     } finally {
       setLoading(false);
     }
