@@ -228,21 +228,7 @@ const AdminLogin = () => {
                 </button>
               </div>
 
-              <div className="pt-4 border-t border-[#E8E2D5] mt-4 flex items-center justify-between text-xs text-[#5C6E65]">
-                <span>Default admin account:</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('admin@khotclasses.com');
-                    setPassword('admin123');
-                  }}
-                  className="text-primary font-bold hover:underline bg-pastel-sage px-2.5 py-1 rounded-lg border border-primary/20"
-                >
-                  Use Admin Credentials
-                </button>
-              </div>
-
-              <p className="text-center text-xs text-[#6C7E74] mt-4">
+              <p className="text-center text-xs text-[#6C7E74] mt-6 pt-4 border-t border-[#E8E2D5]">
                 Are you a student?{' '}
                 <Link to="/login" className="text-primary font-semibold hover:underline">
                   Go to Student Portal
