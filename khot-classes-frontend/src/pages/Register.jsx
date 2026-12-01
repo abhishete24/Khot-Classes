@@ -98,9 +98,9 @@ const Register = () => {
                 required
                 className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary bg-white text-sm font-medium text-gray-900"
               >
-                <option value="8th Standard">8th Standard (Foundations • ₹9,000/yr)</option>
-                <option value="9th Standard">9th Standard (Prep Bridge • ₹14,000/yr)</option>
-                <option value="10th Standard">10th Standard (Board Mastery • ₹14,000/yr)</option>
+                <option value="8th Standard">8th Standard (Foundations)</option>
+                <option value="9th Standard">9th Standard (Prep Bridge)</option>
+                <option value="10th Standard">10th Standard (Board Mastery)</option>
               </select>
             </div>
 
