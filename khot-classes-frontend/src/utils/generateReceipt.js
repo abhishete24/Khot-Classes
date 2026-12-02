@@ -48,7 +48,12 @@ export const generateReceipt = (payment, studentProfile, user) => {
   doc.setFont(undefined, 'normal');
   doc.setFontSize(10);
   doc.setTextColor(90, 108, 99);
-  doc.text('Specialized Coaching for 8th, 9th & 10th (Maths & Science)', 114, 26, { align: 'center' });
+  const stdText = studentProfile?.standard || '10th Standard';
+  const isJunior = /5th|6th|7th/i.test(stdText);
+  const subtitleText = isJunior
+    ? 'Foundation Tuition Coaching (5th, 6th & 7th Standards)'
+    : 'Specialized Coaching for 8th, 9th & 10th (Maths & Science)';
+  doc.text(subtitleText, 114, 26, { align: 'center' });
   doc.setFontSize(10.5);
   doc.setFont(undefined, 'bold');
   doc.setTextColor(44, 83, 70);

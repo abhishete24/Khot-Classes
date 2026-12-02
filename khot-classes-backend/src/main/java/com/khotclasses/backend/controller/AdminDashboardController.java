@@ -10,6 +10,7 @@ import com.khotclasses.backend.model.StudentProfile;
 import com.khotclasses.backend.model.Announcement;
 import com.khotclasses.backend.model.User;
 import com.khotclasses.backend.model.EnrollmentRequest;
+import com.khotclasses.backend.model.ManualReceipt;
 import com.khotclasses.backend.dto.admin.StudentRegistrationDto;
 import com.khotclasses.backend.repository.FeeRepository;
 import com.khotclasses.backend.repository.PaymentRepository;
@@ -18,6 +19,7 @@ import com.khotclasses.backend.repository.UserRepository;
 import com.khotclasses.backend.repository.AnnouncementRepository;
 import com.khotclasses.backend.repository.EnrollmentRequestRepository;
 import com.khotclasses.backend.repository.MarkRepository;
+import com.khotclasses.backend.repository.ManualReceiptRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -45,6 +47,7 @@ public class AdminDashboardController {
     private final AnnouncementRepository announcementRepository;
     private final EnrollmentRequestRepository enrollmentRepository;
     private final MarkRepository markRepository;
+    private final ManualReceiptRepository manualReceiptRepository;
     private final PasswordEncoder passwordEncoder;
 
     @GetMapping("/enrollments")
@@ -501,5 +504,78 @@ public class AdminDashboardController {
         userRepository.delete(user);
         
         return ResponseEntity.ok("Student deleted");
+    }
+
+    // =========================================================================
+    // MANUAL RECEIPTS FOR 5TH, 6TH & 7TH STANDARD STUDENTS
+    // =========================================================================
+    @GetMapping("/manual-receipts")
+    public ResponseEntity<List<ManualReceipt>> getAllManualReceipts() {
+        return ResponseEntity.ok(manualReceiptRepository.findAllByOrderByPaymentDateDesc());
+    }
+
+    @PostMapping("/manual-receipts")
+    public ResponseEntity<?> createManualReceipt(@RequestBody Map<String, Object> payload) {
+        try {
+            String studentName = payload.get("studentName") != null ? payload.get("studentName").toString().trim() : "";
+            String standard = payload.get("standard") != null ? payload.get("standard").toString().trim() : "";
+            String paymentModeRaw = payload.get("paymentMode") != null ? payload.get("paymentMode").toString().trim() : "CASH";
+            String customTxn = payload.get("transactionId") != null ? payload.get("transactionId").toString().trim() : "";
+            String feeDescription = payload.get("feeDescription") != null ? payload.get("feeDescription").toString().trim() : "";
+
+            if (studentName.isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("message", "Student name is required."));
+            }
+            if (standard.isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("message", "Standard is required."));
+            }
+            if (payload.get("amount") == null) {
+                return ResponseEntity.badRequest().body(Map.of("message", "Fee amount is required."));
+            }
+
+            Double amount = Double.valueOf(payload.get("amount").toString());
+            if (amount <= 0) {
+                return ResponseEntity.badRequest().body(Map.of("message", "Amount must be greater than zero."));
+            }
+
+            boolean isCash = paymentModeRaw.toLowerCase().contains("cash");
+            String paymentMode = isCash ? "Cash (Office Desk)" : "Online / UPI";
+            String prefix = isCash ? "KC-CASH-" : "KC-UPI-";
+            String transactionId = !customTxn.isEmpty()
+                    ? customTxn
+                    : prefix + System.currentTimeMillis() + "-" + (int)(Math.random() * 9000 + 1000);
+
+            if (feeDescription.isEmpty()) {
+                feeDescription = standard + " Tuition Fee";
+            }
+
+            ManualReceipt receipt = ManualReceipt.builder()
+                    .studentName(studentName)
+                    .standard(standard)
+                    .paymentMode(paymentMode)
+                    .transactionId(transactionId)
+                    .feeDescription(feeDescription)
+                    .amount(amount)
+                    .paymentDate(LocalDateTime.now())
+                    .build();
+            receipt = manualReceiptRepository.save(receipt);
+
+            return ResponseEntity.ok(Map.of(
+                    "success", true,
+                    "message", "Receipt generated successfully for " + studentName,
+                    "receipt", receipt
+            ));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Failed to create receipt: " + e.getMessage()));
+        }
+    }
+
+    @org.springframework.web.bind.annotation.DeleteMapping("/manual-receipts/{id}")
+    public ResponseEntity<?> deleteManualReceipt(@org.springframework.web.bind.annotation.PathVariable Long id) {
+        if (!manualReceiptRepository.existsById(id)) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Receipt not found."));
+        }
+        manualReceiptRepository.deleteById(id);
+        return ResponseEntity.ok(Map.of("success", true, "message", "Receipt deleted."));
     }
 }

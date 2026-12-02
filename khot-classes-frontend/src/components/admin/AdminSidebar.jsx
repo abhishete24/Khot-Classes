@@ -1,23 +1,24 @@
-import { LayoutDashboard, Users, CreditCard, Settings, Mail, ClipboardList, Award } from 'lucide-react';
+import { LayoutDashboard, Users, CreditCard, Settings, Mail, ClipboardList, Award, FileText } from 'lucide-react';
 import { useLocation, Link } from 'react-router-dom';
+
+export const adminMenuItems = [
+  { name: 'Overview', path: '/admin-dashboard', icon: LayoutDashboard },
+  { name: 'Messages', path: '/admin-dashboard/messages', icon: Mail },
+  { name: 'Enrollments', path: '/admin-dashboard/enrollments', icon: ClipboardList },
+  { name: 'Students', path: '/admin-dashboard/students', icon: Users },
+  { name: 'Fees & Payments', path: '/admin-dashboard/fees', icon: CreditCard },
+  { name: 'Receipts', path: '/admin-dashboard/receipts', icon: FileText },
+  { name: 'Student Marks', icon: Award, path: '/admin-dashboard/marks' },
+  { name: 'Settings', path: '/admin-dashboard/settings', icon: Settings },
+];
 
 const AdminSidebar = () => {
   const location = useLocation();
 
-  const menuItems = [
-    { name: 'Overview', path: '/admin-dashboard', icon: LayoutDashboard },
-    { name: 'Messages', path: '/admin-dashboard/messages', icon: Mail },
-    { name: 'Enrollments', path: '/admin-dashboard/enrollments', icon: ClipboardList },
-    { name: 'Students', path: '/admin-dashboard/students', icon: Users },
-    { name: 'Fees & Payments', path: '/admin-dashboard/fees', icon: CreditCard },
-    { name: 'Student Marks', icon: Award, path: '/admin-dashboard/marks' },
-    { name: 'Settings', path: '/admin-dashboard/settings', icon: Settings },
-  ];
-
   return (
     <div className="w-64 bg-white h-[calc(100vh-80px)] p-4 flex flex-col sticky top-20 border-r border-[#E8E2D5]">
       <div className="space-y-1.5 mt-2">
-        {menuItems.map((item) => {
+        {adminMenuItems.map((item) => {
           const Icon = item.icon;
           const isActive = location.pathname === item.path;
           
