@@ -88,10 +88,10 @@ const AdminEnrollments = () => {
                       <div className="text-sm font-medium text-gray-900">{req.standard}</div>
                       <div className="text-xs text-gray-500 mt-0.5">{req.subjects}</div>
                       {(() => {
-                        let full = 14000;
+                        let full = 16000;
                         if (req.standard?.includes('8')) full = 9000;
-                        else if (req.standard?.includes('9')) full = 14000;
-                        else if (req.standard?.includes('10')) full = 14000;
+                        else if (req.standard?.includes('9')) full = 16000;
+                        else if (req.standard?.includes('10')) full = 16000;
                         
                         const subLower = (req.subjects || '').toLowerCase();
                         const hasMath = subLower.includes('math');

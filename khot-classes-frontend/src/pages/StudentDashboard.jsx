@@ -272,7 +272,7 @@ const StudentDashboard = () => {
                         >
                           <div className="font-bold text-sm">Both Subjects</div>
                           <div className="text-xs opacity-90 font-normal mt-0.5">
-                            {profile?.standard?.includes('8') ? '₹9,000' : '₹14,000'} / year
+                            {profile?.standard?.includes('8') ? '₹9,000' : '₹16,000'} / year
                           </div>
                         </button>
 
@@ -288,7 +288,7 @@ const StudentDashboard = () => {
                         >
                           <div className="font-bold text-sm">Single Subject</div>
                           <div className="text-xs opacity-90 font-normal mt-0.5">
-                            {profile?.standard?.includes('8') ? '₹4,500' : '₹7,000'} (50% Half Fee)
+                            {profile?.standard?.includes('8') ? '₹4,500' : '₹8,000'} (50% Half Fee)
                           </div>
                         </button>
                       </div>

@@ -42,13 +42,13 @@ const EnrollmentForm = () => {
 
   // Dynamic fee calculation:
   // 8th Std: Full ₹9,000 | Single ₹4,500
-  // 9th Std: Full ₹14,000 | Single ₹7,000
-  // 10th Std: Full ₹14,000 | Single ₹7,000
+  // 9th Std: Full ₹16,000 | Single ₹8,000
+  // 10th Std: Full ₹16,000 | Single ₹8,000
   const getDynamicFee = () => {
-    let full = 14000;
+    let full = 16000;
     if (formData.standard.includes('8')) full = 9000;
-    else if (formData.standard.includes('9')) full = 14000;
-    else if (formData.standard.includes('10')) full = 14000;
+    else if (formData.standard.includes('9')) full = 16000;
+    else if (formData.standard.includes('10')) full = 16000;
 
     const count = formData.subjects.length;
     if (count === 2) {
@@ -142,8 +142,8 @@ const EnrollmentForm = () => {
                 className="mt-1 block w-full px-4 py-2.5 bg-[#FAF7F2] border border-[#E8E2D5] rounded-xl focus:ring-primary focus:border-primary text-sm font-medium text-[#18221E]"
               >
                 <option value="8th Standard">8th Standard (Full: ₹9,000 / Single: ₹4,500)</option>
-                <option value="9th Standard">9th Standard (Full: ₹14,000 / Single: ₹7,000)</option>
-                <option value="10th Standard">10th Standard (Full: ₹14,000 / Single: ₹7,000)</option>
+                <option value="9th Standard">9th Standard (Full: ₹16,000 / Single: ₹8,000)</option>
+                <option value="10th Standard">10th Standard (Full: ₹16,000 / Single: ₹8,000)</option>
               </select>
             </div>
             

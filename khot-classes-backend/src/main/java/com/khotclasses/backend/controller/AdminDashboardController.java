@@ -53,15 +53,15 @@ public class AdminDashboardController {
     }
 
     public static double calculateFeeForEnrollment(String standard, String subjects) {
-        double fullFee = 14000.0;
+        double fullFee = 16000.0;
         if (standard != null) {
             String std = standard.toLowerCase();
             if (std.contains("8")) {
                 fullFee = 9000.0;
             } else if (std.contains("9")) {
-                fullFee = 14000.0;
+                fullFee = 16000.0;
             } else if (std.contains("10")) {
-                fullFee = 14000.0;
+                fullFee = 16000.0;
             }
         }
 
@@ -316,9 +316,9 @@ public class AdminDashboardController {
             map.put("studentId", (profile != null && profile.getStudentId() != null) ? profile.getStudentId() : "KC-2026-" + String.format("%03d", u.getId()));
             map.put("standard", (profile != null && profile.getStandard() != null) ? profile.getStandard() : "Standard Tuition");
             map.put("division", (profile != null && profile.getDivision() != null) ? profile.getDivision() : "Batch A");
-            map.put("totalFee", f != null ? f.getTotalAmount() : 14000.0);
+            map.put("totalFee", f != null ? f.getTotalAmount() : 16000.0);
             map.put("paidAmount", f != null ? f.getPaidAmount() : 0.0);
-            map.put("pendingAmount", f != null ? f.getPendingAmount() : 14000.0);
+            map.put("pendingAmount", f != null ? f.getPendingAmount() : 16000.0);
             map.put("status", f != null ? f.getStatus() : "UNPAID");
             map.put("feeMonth", f != null ? f.getFeeMonth() : "Tuition Fee");
             result.add(map);

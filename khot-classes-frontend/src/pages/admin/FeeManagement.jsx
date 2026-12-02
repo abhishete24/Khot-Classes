@@ -64,9 +64,9 @@ const FeeManagement = () => {
             studentId: p.studentId || `KC-${p.id}`,
             standard: p.standard || '9th Standard',
             division: p.division || 'Batch A',
-            totalFee: 14000,
+            totalFee: 16000,
             paidAmount: 0,
-            pendingAmount: 14000,
+            pendingAmount: 16000,
             feeMonth: (p.standard || 'Course') + ' Tuition'
           }));
           setStudents(formatted);

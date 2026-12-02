@@ -23,15 +23,15 @@ public class EnrollmentController {
     private final FeeRepository feeRepository;
 
     public static double calculateFee(String standard, String subjects) {
-        double fullFee = 14000.0;
+        double fullFee = 16000.0;
         if (standard != null) {
             String std = standard.toLowerCase();
             if (std.contains("8")) {
                 fullFee = 9000.0;
             } else if (std.contains("9")) {
-                fullFee = 14000.0;
+                fullFee = 16000.0;
             } else if (std.contains("10")) {
-                fullFee = 14000.0;
+                fullFee = 16000.0;
             }
         }
 
